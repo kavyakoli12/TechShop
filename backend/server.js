@@ -4,15 +4,18 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const path = require('path');
 
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 dotenv.config();
 connectDB();
+
 
 const app = express();
 
 // Set CORS for frontend URL / allow single-node deploy
 app.use(cors({
   origin: ['http://localhost:3000', 'http://127.0.0.1:3000', process.env.FRONTEND_URL],
-  credentials: true
+  credentials: true 
 }));
 
 app.use(express.json());
@@ -32,7 +35,7 @@ if (process.env.NODE_ENV === 'production') {
   });
 } else {
   app.get('/', (req, res) => {
-    res.send('ShopNest API is running in Development mode...');
+    res.send('TECHSHOP API is running in Development mode...');
   });
 }
 
