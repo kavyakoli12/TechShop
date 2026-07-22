@@ -5,6 +5,8 @@ const User = require('./models/User');
 const Product = require('./models/Product');
 const connectDB = require('./config/db');
 
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 dotenv.config();
 
 connectDB();
@@ -17,6 +19,7 @@ const importData = async () => {
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash('password123', salt);
     
+    // Create Default Admin User
     const adminUser = await User.create({
       name: 'Admin User',
       email: 'admin@techshop.com',
@@ -24,52 +27,73 @@ const importData = async () => {
       role: 'admin'
     });
 
+    // Tech Product Catalog
     const products = [
       {
         name: 'Wireless Noise-Cancelling Headphones',
-        description: 'Immersive sound experience with advanced active noise cancellation.',
+        description: 'Immersive sound experience with active noise cancellation and 30-hour battery life.',
         price: 299.99,
-        category: 'Electronics',
+        category: 'Audio',
         stock: 15,
-        imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+        imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1080&auto=format&fit=crop',
         ratings: 4.8,
         numReviews: 24
       },
       {
-        name: 'Minimalist Modern Chair',
-        description: 'A stylish and comfortable addition to any contemporary living room.',
-        price: 150.00,
-        category: 'Furniture',
-        stock: 30,
-        imageUrl: 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-        ratings: 4.2,
-        numReviews: 12
-      },
-      {
-        name: 'Professional DSLR Camera',
-        description: 'Capture stunning moments with high-resolution clarity and speed.',
-        price: 1199.99,
-        category: 'Electronics',
-        stock: 8,
-        imageUrl: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+        name: 'Ultra-Slim Developer Laptop 15"',
+        description: 'High-performance laptop featuring a 14-core processor, 32GB RAM, and vibrant 4K OLED display.',
+        price: 1499.99,
+        category: 'Laptops',
+        stock: 10,
+        imageUrl: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1080&auto=format&fit=crop',
         ratings: 4.9,
-        numReviews: 50
+        numReviews: 38
       },
       {
-        name: 'Classic White Sneakers',
-        description: 'Versatile and comfortable, a staple for any casual outfit.',
-        price: 85.00,
-        category: 'Clothing',
-        stock: 50,
-        imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+        name: 'RGB Mechanical Gaming Keyboard',
+        description: 'Tactile mechanical switches with per-key customizable RGB backlighting and aluminum body.',
+        price: 129.50,
+        category: 'Peripherals',
+        stock: 25,
+        imageUrl: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=1080&auto=format&fit=crop',
+        ratings: 4.6,
+        numReviews: 42
+      },
+      {
+        name: 'Ergonomic Precision Wireless Mouse',
+        description: 'Designed for comfort and precision with multi-device switching and high-DPI optical sensor.',
+        price: 79.99,
+        category: 'Peripherals',
+        stock: 40,
+        imageUrl: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?q=80&w=1080&auto=format&fit=crop',
+        ratings: 4.7,
+        numReviews: 19
+      },
+      {
+        name: '4K Ultra-HD Curved Monitor 32"',
+        description: 'Seamless viewing experience with 144Hz refresh rate, HDR 400 support, and minimal bezels.',
+        price: 449.00,
+        category: 'Monitors',
+        stock: 8,
+        imageUrl: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=1080&auto=format&fit=crop',
         ratings: 4.5,
-        numReviews: 89
+        numReviews: 15
+      },
+      {
+        name: 'Smart AI Speaker Hub',
+        description: 'Voice-controlled smart speaker with high-fidelity audio and integrated home automation controls.',
+        price: 99.99,
+        category: 'Smart Home',
+        stock: 30,
+        imageUrl: 'https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1080&auto=format&fit=crop',
+        ratings: 4.3,
+        numReviews: 29
       }
     ];
 
     await Product.insertMany(products);
     
-    console.log('✅ Data Imported Successfully!');
+    console.log('✅ Tech Data Imported Successfully!');
     process.exit();
   } catch (error) {
     console.error(`❌ Error with data import: ${error.message}`);
